@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Category Page - Electronics Shop</title>
+<style>
+body
+ {
+ font-family: Arial, sans-serif;
+  background-image: url("images/background.jpg"); 
+background-size: cover;
+background-position: center;
+margin: 0;
+padding: 0; 
+display: flex;
+flex-direction: column;
+min-height: 100vh; background-color: #580f6e;
+}
+ header {
+background: rgba(117, 214, 157, 0.7);
+padding: 15px;
+text-align: center;
+color: white;
+flex-shrink: 0;
+ }
+
+ header img {
+ height: 180px;
+ width: auto;
+ vertical-align: middle;
+ }
+
+ header h1 {
+ display: inline-block;
+ margin-left: 10px;
+ font-size: 30px;
+ color: white;
+ }
+
+ 
+ nav {
+ background: rgba(0, 0, 0, 0.8);
+display: flex;
+ justify-content: center;
+ gap: 30px;
+ padding: 10px 0;
+flex-shrink: 0;
+ }
+
+ nav a {
+ color: white;
+ text-decoration: none;
+ font-size: 18px;
+ padding: 8px 15px;
+ border-radius: 5px;
+transition: background-color 0.3s;
+ }
+
+ nav a:hover {
+ background-color: #f1c40f;
+ color: black;
+ }
+
+
+ .search-box {
+text-align: center;
+ margin: 20px auto;
+ max-width: 400px;
+ flex-shrink: 0;
+ }
+
+ .search-box input {
+ width: 100%;
+ padding: 10px;
+ font-size: 16px;
+ border-radius: 8px;
+ border: 1px solid #ccc;
+ }
+
+ .category-container {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+ gap: 20px;
+ padding: 40px;
+flex-grow: 1;
+ max-width: 1200px;
+ margin: 0 auto;
+width: 100%;
+
+box-sizing: border-box;
+ }
+
+ .category-card {
+ background: rgba(253, 252, 251, 0.9);
+ border-radius: 15px;
+padding: 20px;
+ text-align: center;
+ box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+ 
+ transition: transform 0.3s, box-shadow 0.3s;
+ text-decoration: none;
+ color: inherit;
+display: block;
+ }
+
+ .category-card:hover {
+ transform: scale(1.05);
+ box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+ .category-card img {
+width: 200px;
+ height: 200px;
+object-fit: cover;
+margin-bottom: 10px;
+ }
+
+.category-card h3 {
+ margin: 10px 0;
+ color: #333;
+ }
+
+ 
+ footer {
+background: rgba(0, 0, 0, 0.7);
+ color: white;
+ text-align: center;
+ padding: 15px 10px;
+ flex-shrink: 0;
+ font-size: 14px;
+ }
+ </style>
+</head>
+<body>
+
+<header>
+<img src="electronic.jpg" alt="Electronic Shop Logo" /> <h1>Product Categories</h1>
+</header>
+
+
+<nav>
+   <a href="category.html">Home</a>
+ <a href="about.html">About</a>
+ <a href="contact.html">Contact</a>
+ <a href="cart.html">Add to Cart</a>
+</nav>
+
+
+<div class="search-box">
+ <input type="text" id="searchInput" placeholder="Search categories..." onkeyup="filterCategories()" />
+</div>
+
+
+<div class="category-container" id="categoryContainer">
+<a href="Mobile.html" class="category-card" data-brands="iphone,samsung,oneplus,realme,vivo">
+   <img src="mobile.jpeg" alt="Mobiles" />
+ <h3>Mobiles</h3>
+ </a>
+
+ <a href="Laptop.html" class="category-card" data-brands="dell,hp,asus,acer,lenovo">
+ <img src="laptop.jpg" alt="Laptops" />
+ <h3>Laptops</h3>
+ </a>
+
+ <a href="Television.html" class="category-card" data-brands="sony,samsung,lg,panasonic,mi">
+ <img src="Televisions.jpg" alt="Televisions" />
+ <h3>Televisions</h3>
+ </a>
+
+<a href="Microwave.html" class="category-card" data-brands="whirlpool,lg,philips,panasonic,kitchen aid">
+ <img src="microwave.jpeg" alt="microwave" />
+ <h3>Microwave</h3>
+ </a>
+</div>
+
+
+<footer>
+ &copy; 2025 Electronics Shop. All rights reserved.
+</footer>
+
+<script>
+    // Cart variable declaration moved outside the function so it's accessible globally
+    let cart = JSON.parse(localStorage.getItem("cart")) || {};
+
+    // Consolidated and corrected filterCategories function
+    function filterCategories() {
+        // Use .trim() to ensure no leading/trailing spaces interfere with exact matches
+        const input = document.getElementById("searchInput").value.toLowerCase().trim();
+        const cards = document.querySelectorAll(".category-card");
+
+        // Brand-to-Category mapping for REDIRECTION on EXACT brand match.
+        // If a brand is exact matched, the user is sent to the corresponding category page.
+        const categoryMap = {
+            // Mobiles
+            "iphone": "Mobile.html", "samsung": "Mobile.html", "oneplus": "Mobile.html", "realme": "Mobile.html", "vivo": "Mobile.html",
+            
+            // Laptops
+            "dell": "Laptop.html", "hp": "Laptop.html", "asus": "Laptop.html", "acer": "Laptop.html", "lenovo": "Laptop.html",
+            
+            // Televisions (Note: 'samsung' and 'lg' are also in other categories, but this prioritizes one link)
+            "sony": "Television.html", "lg": "Television.html", "panasonic": "Television.html", "mi": "Television.html", "pioneer": "Television.html",
+            
+            // Microwave
+            "whirlpool": "Microwave.html", "philips": "Microwave.html", "kitchen aid": "Microwave.html", 
+            
+            // Refrigerator
+            "godrej": "Refrigerator.html", 
+        };
+
+        // 1. Check for exact brand match and redirect
+        if (categoryMap[input]) {
+            // Use the correct category link found in the map with a search query parameter
+            window.location.href = `${categoryMap[input]}?search=${input}`;
+            return; // Stop execution to prevent filtering
+        }
+
+        // 2. Filter categories based on partial title or brand match
+        cards.forEach(card => {
+            const title = card.querySelector("h3").textContent.toLowerCase();
+            // Get the data-brands attribute for partial search filtering
+            const brands = card.getAttribute("data-brands").toLowerCase(); 
+
+            // The card should display if the input is found in the category title OR the comma-separated brands list
+            if (title.includes(input) || brands.includes(input)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    // Cart Logic functions
+    function updateCartCount() {
+        const count = Object.values(cart).reduce((a, b) => a + (b.quantity || 0), 0);
+        // This function will look for an element with id="cartCount" (not present in the current HTML)
+        const cartElement = document.getElementById("cartCount");
+        if (cartElement) {
+            cartElement.textContent = count;
+        }
+    }
+
+    updateCartCount();
+
+    // Event listeners for adding to cart (These only apply if you have elements with class "add-btn" and "item" on the page)
+    document.querySelectorAll(".add-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            const item = this.closest(".item");
+            const name = item.querySelector("h3").textContent;
+            const price = item.querySelector("p").textContent.replace("Price:","").trim(); 
+            const img = item.querySelector("img").src;
+
+            if(cart[name]) {
+                cart[name].quantity += 1;
+            } else {
+                cart[name] = { price, quantity: 1, img };
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(name + " added to cart!");
+        });
+    });
+</script>
+</body>
+</html>

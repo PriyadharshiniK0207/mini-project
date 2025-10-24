@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Cart & Order</title>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #130113;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 480px;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.cart-item div {
+    flex: 1;
+}
+
+.cart-item h3 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.cart-item p {
+    margin: 2px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.cart-item button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cart-item button:hover {
+    opacity: 0.9;
+}
+
+.increase, .decrease { background-color: #007bff; color: #fff; }
+.remove { background-color: #dc3545; color: #fff; }
+
+#totalPrice {
+    text-align: right;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+    color: #333;
+}
+
+#orderBtn {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    margin-top: 20px;
+    background-color: #28a745;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#orderBtn:hover { background-color: #218838; }
+
+#userForm {
+    display: none;
+    margin-top: 20px;
+}
+
+#userForm h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+#userForm input, #userForm textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+#placeOrder {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#placeOrder:hover { background-color: #0056b3; }
+
+#continueShopping {
+    display: none;
+    width: 100%;
+    padding: 10px 0;
+    margin-top: 15px;
+    background-color: #fd7e14;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#continueShopping:hover { background-color: #e8590c; }
+
+@media(max-width: 500px){
+    .container { padding: 15px; }
+    .cart-item img { width: 60px; height: 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Shopping Cart</h1>
+    <div id="cartContainer"></div>
+    <p id="totalPrice"></p>
+
+    <button id="orderBtn">Place Order</button>
+
+    <div id="userForm">
+        <h3>Enter Your Details</h3>
+        <input type="text" id="userName" placeholder="Full Name" required />
+        <input type="email" id="userEmail" placeholder="Email" required />
+        <input type="tel" id="userPhone" placeholder="Phone Number" required />
+        <textarea id="userAddress" placeholder="Address" rows="3" required></textarea>
+        <button id="placeOrder">Confirm Order</button>
+    </div>
+    <div style="text-align: center;">
+        <a href="order confirm.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <button id="continueShopping">Continue Shopping</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || {};
+const container = document.getElementById("cartContainer");
+const totalPriceEl = document.getElementById("totalPrice");
+const orderBtn = document.getElementById("orderBtn");
+const userForm = document.getElementById("userForm");
+const placeOrderBtn = document.getElementById("placeOrder");
+const continueBtn = document.getElementById("continueShopping");
+
+function renderCart() {
+    container.innerHTML = "";
+    let total = 0;
+
+    for(const [name, details] of Object.entries(cart)) {
+        total += parseInt(details.price.replace(/[^0-9]/g,'')) * details.quantity;
+
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+            <img src="${details.img}" alt="${name}" />
+            <div>
+                <h3>${name}</h3>
+                <p>Price: ${details.price}</p>
+                <p>Quantity: ${details.quantity}</p>
+            </div>
+            <div>
+                <button class="increase">+</button>
+                <button class="decrease">-</button>
+                <button class="remove">Remove</button>
+            </div>
+        `;
+        container.appendChild(div);
+
+        div.querySelector(".increase").addEventListener("click", ()=>{
+            cart[name].quantity += 1;
+            saveAndRender();
+        });
+        div.querySelector(".decrease").addEventListener("click", ()=>{
+            if(cart[name].quantity > 1){ cart[name].quantity -= 1; }
+            else { delete cart[name]; }
+            saveAndRender();
+        });
+        div.querySelector(".remove").addEventListener("click", ()=>{
+            delete cart[name];
+            saveAndRender();
+        });
+    }
+
+    totalPriceEl.textContent = "Total: ₹" + total;
+}
+
+function saveAndRender() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+orderBtn.addEventListener("click", ()=>{
+    userForm.style.display = "block";
+    orderBtn.style.display = "none";
+});
+
+placeOrderBtn.addEventListener("click", ()=>{
+    const name = document.getElementById("userName").value;
+    const email = document.getElementById("userEmail").value;
+    const phone = document.getElementById("userPhone").value;
+    const address = document.getElementById("userAddress").value;
+
+    if(!name || !email || !phone || !address) {
+        alert("Please fill all details!");
+        return;
+    }
+
+    // FIX APPLIED HERE: Using backticks for the template literal
+    alert(`Order Placed!\nThank you ${name}!`);
+    
+    cart = {};
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+    userForm.style.display = "none";
+    continueBtn.style.display = "block";
+});
+
+continueBtn.addEventListener("click", ()=>{
+    window.location.href = "category.html"; 
+});
+
+renderCart();
+</script>
+
+</body>
+</html>

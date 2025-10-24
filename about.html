@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Online Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background-color: rgb(203, 21, 91);
+      color: white;
+      padding: 2em 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+
+    .section {
+      background-color: white;
+      padding: 2em;
+      margin-bottom: 2em;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      /* Add transition for smooth hover effect */
+      transition: box-shadow 0.3s ease, transform 0.3s ease; 
+    }
+    
+    /* NEW HOVER EFFECT FOR SECTION */
+    .section:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* Darker, more prominent shadow */
+      transform: translateY(-3px); /* Slightly lift the section */
+    }
+
+    .section h2 {
+      color: rgb(99, 10, 126);
+      margin-bottom: 1em;
+      font-size: 2em;
+    }
+
+    .section p {
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5em;
+      justify-content: space-around;
+      margin-top: 1em;
+    }
+
+    .value-card {
+      flex: 1;
+      min-width: 220px;
+      background-color: #dae1c2;
+      padding: 1.5em;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .value-card h3 {
+      margin-top: 0;
+      color:mediumslateblue;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #007BFF;
+      color: rgb(252, 253, 253);
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      background-color: blue;
+      text-align: center;
+      padding: 1.5em 0;
+      color: white;
+    }
+
+    @media(max-width: 768px) {
+      .values {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>About Our Online Store</h1>
+  </header>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>Our Story</h2>
+      <p>
+        Founded in 2025, our online store was created with the goal of making shopping easy, fun, and reliable for everyone.
+        From electronics to home essentials, we bring top-quality products directly to your doorstep.
+        Rather than being a simple list of products, the narrative should explain the "why" behind the business, 
+        highlighting your passion for technology and commitment to your customers.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Our Mission</h2>
+      <p>
+        We aim to provide a seamless online shopping experience with fast delivery, secure payments, and outstanding customer support.
+        Your satisfaction is our top priority.
+        An electronics shop typically focuses on customer satisfaction, providing quality products, and offering expert service.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Our Values</h2>
+      <div class="values">
+        <div class="value-card">
+          <h3>Quality</h3>
+          <p>We only offer products that meet our high standards of quality.
+            A series of procedures used to ensure that electronic components,
+             and finished products meet predefined specifications and performance standards.
+          </p>
+        </div>
+        <div class="value-card">
+          <h3>Trust</h3>
+          <p>Our secure platform ensures your data and purchases are safe.
+            Customer concerns about quality, security, and after-sales service. 
+          </p>
+        </div>
+        <div class="value-card">
+          <h3>Customer First</h3>
+          <p>We prioritize your needs and deliver support whenever you need it.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align: center;">
+    <a href="category.html" class="back-btn">← Back to Home</a>
+  </div>
+
+  <footer>
+    &copy; 2025 Your Online Store. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
